@@ -1,5 +1,5 @@
 export interface EncryptedPayload {
-    encrypted_data: string; // Base64
+    national_id: string; // Base64 (Renamed from encrypted_data to match backend)
     encrypted_key: string;  // Base64
     iv: string;            // Base64
 }
@@ -90,7 +90,7 @@ export class UpPassBridge {
 
         // 4. Return Payload
         return {
-            encrypted_data: this.arrayBufferToBase64(encryptedDataBuffer),
+            national_id: this.arrayBufferToBase64(encryptedDataBuffer),
             encrypted_key: this.arrayBufferToBase64(encryptedKeyBuffer),
             iv: this.arrayBufferToBase64(iv),
         };
