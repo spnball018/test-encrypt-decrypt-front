@@ -2,5 +2,5 @@ node_modules
 dist
 .env
 .DS_Store
-public_key.pem
+./src/public_key.ts
 *.local

@@ -2,25 +2,18 @@ import { UpPassBridge } from './UpPassBridge';
 
 const BACKEND_URL = '/api/v1';
 
-const PUBLIC_KEY_PEM = `-----BEGIN PUBLIC KEY-----
-MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvBTFquQGMDyCNi0PWIyQ
-G5RBRPyoWvgWo75i8cdNUmvZzczymv9YUKvLaBCCnMGtDkDbyuXAiDTLQcIoQ3Io
-QbGUPvF+Ya/f9N/5489hCSny6ckH+WP8cHQJh3C9PkMujzD1Bwx2ZuuvY9cldbU9
-pq1x363pzRQ6C99n7FJMi9HQMfOjg/7pL8glJVzzGL9aCQWhPgNedZ170x8YQJMp
-3w+42LvQ9rJM6CNNDonmtajnbWSPLhzc9j/iaqWx011yJJz1/IaF9GjGLP7z8ZDA
-DDePpjvRX8CkIn4Fa2bHVtsQhU+1WMboG305UfIkF7dRlNzRGy2nrhpS89VqS3ks
-awIDAQAB
------END PUBLIC KEY-----`;
+import { publicKey } from './publicKey';
 
 async function initApp() {
     const submitResult = document.getElementById('submitResult') as HTMLPreElement;
     const searchResult = document.getElementById('searchResult') as HTMLPreElement;
 
     try {
-        console.log("Using Embedded Public Key...");
+        console.log("Using Embedded Public Key (from file)...");
+        console.log("Public Key Length:", publicKey.length);
 
         // Initialize Bridge
-        const bridge = new UpPassBridge(PUBLIC_KEY_PEM);
+        const bridge = new UpPassBridge(publicKey);
 
         // 1. Handle Submit
         const submitForm = document.getElementById('submitForm') as HTMLFormElement;
@@ -33,7 +26,7 @@ async function initApp() {
                 const nid = formData.get('nid') as string;
 
                 console.log(`Encrypting NID: ${nid}`);
-                const payload = await bridge.encrypt(nid); a
+                const payload = await bridge.encrypt(nid);
 
                 console.log("Submitting payload...", payload);
                 const res = await fetch(`${BACKEND_URL}/submit-user-profile`, {
