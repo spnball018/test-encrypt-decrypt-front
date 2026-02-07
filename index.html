@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UpPass Bridge Demo</title>
+  </head>
+  <body>
+    <div id="app">
+      <h1>UpPass Bridge Demo</h1>
+      
+      <section>
+        <h2>1. Submit User Profile</h2>
+        <form id="submitForm">
+          <label for="nid">National ID (13 digits):</label>
+          <input type="text" id="nid" name="nid" required pattern="\d{13}" placeholder="1234567890123" />
+          <button type="submit">Encrypt & Submit</button>
+        </form>
+        <pre id="submitResult"></pre>
+      </section>
+
+      <hr />
+
+      <section>
+        <h2>2. Search User Profile</h2>
+        <form id="searchForm">
+          <label for="searchNid">National ID:</label>
+          <input type="text" id="searchNid" name="searchNid" required />
+          <button type="submit">Search</button>
+        </form>
+        <pre id="searchResult"></pre>
+      </section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
