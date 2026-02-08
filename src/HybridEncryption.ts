@@ -4,7 +4,7 @@ export interface EncryptedPayload {
     iv: string;            // Base64
 }
 
-export class UpPassBridge {
+export class HybridEncryptionClient {
     private serverPublicKey: CryptoKey | null = null;
     private readyPromise: Promise<void>;
 
@@ -32,7 +32,7 @@ export class UpPassBridge {
         // @ts-ignore
         this.serverPublicKey = await crypto.subtle.importKey(
             "spki",
-            binaryDer.buffer,
+            binaryDer.buffer as ArrayBuffer,
             {
                 name: "RSA-OAEP",
                 hash: "SHA-256",
@@ -92,16 +92,16 @@ export class UpPassBridge {
         return {
             national_id: this.arrayBufferToBase64(encryptedDataBuffer),
             encrypted_key: this.arrayBufferToBase64(encryptedKeyBuffer),
-            iv: this.arrayBufferToBase64(iv),
+            iv: this.arrayBufferToBase64(iv.buffer as ArrayBuffer),
         };
     }
 
-    private arrayBufferToBase64(buffer: ArrayBuffer): string {
+    private arrayBufferToBase64(buffer: ArrayBuffer | ArrayBufferLike): string {
         if (typeof Buffer !== "undefined") {
-            return Buffer.from(buffer).toString("base64");
+            return Buffer.from(buffer as any).toString("base64");
         }
         let binary = "";
-        const bytes = new Uint8Array(buffer);
+        const bytes = new Uint8Array(buffer as ArrayBuffer);
         const len = bytes.byteLength;
         for (let i = 0; i < len; i++) {
             binary += String.fromCharCode(bytes[i]);

@@ -1,4 +1,4 @@
-import { UpPassBridge } from './src/UpPassBridge';
+import { HybridEncryptionClient } from './src/HybridEncryption';
 import * as crypto from 'crypto';
 import * as fs from 'fs';
 
@@ -26,7 +26,7 @@ console.log("Saved private_key.pem to backend/certs/");
 // 2. Client Side Encryption
 async function testClient() {
     console.log("Initializing Bridge with Public Key...");
-    const bridge = new UpPassBridge(publicKey);
+    const bridge = new HybridEncryptionClient(publicKey);
 
     const nationalId = "1234567890123";
     console.log(`Encrypting payload: ${nationalId}`);
